@@ -1,6 +1,6 @@
-From d26d787f9d5d4c7d672e0d0f63c48dc76eaefe1e Mon Sep 17 00:00:00 2001
+From ccc9ad35b4a6172f9fa5bfc0c02f931eec5ff3fb Mon Sep 17 00:00:00 2001
 From: DEREFERENC3D <DEREFERENC3D@protonmail.com>
-Date: Sun, 1 Nov 2026 14:22:45 +0100
+Date: Sun, 13 Dec 2026 14:58:29 +0100
 Subject: [PATCH 1/1] Remove "pro features", unlock everything
 
 ---
@@ -18,10 +18,10 @@ Subject: [PATCH 1/1] Remove "pro features", unlock everything
  delete mode 100644 app/src/main/java/com/kunzisoft/keepass/activities/dialogs/ProFeatureDialogFragment.kt
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index e4ab0316d..980668abe 100644
+index 5ddd85676..fe0b7611f 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -55,38 +55,12 @@ android {
+@@ -58,38 +58,12 @@ android {
              applicationIdSuffix = ".libre"
              buildConfigField("String", "BUILD_VERSION", "\"libre\"")
              buildConfigField("boolean", "CLOSED_STORE", "false")
@@ -58,8 +58,8 @@ index e4ab0316d..980668abe 100644
 -            )
 -            buildConfigField("String[]", "ICON_PACKS_DISABLED", "{}")
              manifestPlaceholders["googleAndroidBackupAPIKey"] = "AEdPqrEAAAAIbRfbV8fHLItXo8OcHwrO0sSNblqhPwkc0DPTqg"
-             manifestPlaceholders["googlePlayServicesPackage"] = gmsPackage
          }
+     }
 diff --git a/app/src/main/java/com/kunzisoft/keepass/activities/AboutActivity.kt b/app/src/main/java/com/kunzisoft/keepass/activities/AboutActivity.kt
 index 3878e662a..1dc7ab601 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/activities/AboutActivity.kt
@@ -95,7 +95,7 @@ index 3878e662a..1dc7ab601 100644
                  openContributionLink()
              }
 diff --git a/app/src/main/java/com/kunzisoft/keepass/activities/FileDatabaseSelectActivity.kt b/app/src/main/java/com/kunzisoft/keepass/activities/FileDatabaseSelectActivity.kt
-index 0276ff2ea..555b5e9e4 100644
+index d84c944dd..712a7e427 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/activities/FileDatabaseSelectActivity.kt
 +++ b/app/src/main/java/com/kunzisoft/keepass/activities/FileDatabaseSelectActivity.kt
 @@ -66,7 +66,6 @@ import com.kunzisoft.keepass.services.DatabaseTaskNotificationService.Companion.
@@ -116,10 +116,10 @@ index 0276ff2ea..555b5e9e4 100644
          // Show open and create button or special mode
          when (mSpecialMode) {
 diff --git a/app/src/main/java/com/kunzisoft/keepass/activities/GroupActivity.kt b/app/src/main/java/com/kunzisoft/keepass/activities/GroupActivity.kt
-index c62d92d57..b7867d07c 100644
+index 6e8eb4925..0525cab26 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/activities/GroupActivity.kt
 +++ b/app/src/main/java/com/kunzisoft/keepass/activities/GroupActivity.kt
-@@ -103,7 +103,6 @@ import com.kunzisoft.keepass.settings.PreferencesUtil
+@@ -104,7 +104,6 @@ import com.kunzisoft.keepass.settings.PreferencesUtil
  import com.kunzisoft.keepass.settings.SettingsActivity
  import com.kunzisoft.keepass.tasks.ActionRunnable
  import com.kunzisoft.keepass.timeout.TimeoutHelper
@@ -127,7 +127,7 @@ index c62d92d57..b7867d07c 100644
  import com.kunzisoft.keepass.utils.AppUtil.openContributionLink
  import com.kunzisoft.keepass.utils.KeyboardUtil.hideKeyboard
  import com.kunzisoft.keepass.utils.TimeUtil.datePickerToDataDate
-@@ -1060,7 +1059,7 @@ class GroupActivity : DatabaseLockActivity() {
+@@ -1065,7 +1064,7 @@ class GroupActivity : DatabaseLockActivity() {
              menu.findItem(R.id.menu_about)?.isVisible = modeCondition
              menu.findItem(R.id.menu_contribute)?.apply {
                  title = getString(if (BuildConfig.CLOSED_STORE) R.string.get_keepro else R.string.contribute)
@@ -258,7 +258,7 @@ index 93d1c2ce2..bf73132aa 100644
              // Create the AlertDialog object and return it
              return builder.create()
 diff --git a/app/src/main/java/com/kunzisoft/keepass/settings/NestedAppSettingsFragment.kt b/app/src/main/java/com/kunzisoft/keepass/settings/NestedAppSettingsFragment.kt
-index a4aac4fc2..f278d0377 100644
+index a151bf6f0..a7cd542ec 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/settings/NestedAppSettingsFragment.kt
 +++ b/app/src/main/java/com/kunzisoft/keepass/settings/NestedAppSettingsFragment.kt
 @@ -31,7 +31,6 @@ import androidx.preference.Preference
@@ -269,15 +269,15 @@ index a4aac4fc2..f278d0377 100644
  import com.kunzisoft.keepass.activities.dialogs.UnavailableFeatureDialogFragment
  import com.kunzisoft.keepass.activities.stylish.Stylish
  import com.kunzisoft.keepass.app.database.FileDatabaseHistoryAction
-@@ -44,7 +43,6 @@ import com.kunzisoft.keepass.education.Education
- import com.kunzisoft.keepass.icons.IconPackChooser
- import com.kunzisoft.keepass.settings.preference.IconPackListPreference
+@@ -47,7 +46,6 @@ import com.kunzisoft.keepass.settings.preferencedialogfragment.AutofillBlocklist
+ import com.kunzisoft.keepass.settings.preferencedialogfragment.AutofillBlocklistWebDomainPreferenceDialogFragmentCompat
  import com.kunzisoft.keepass.settings.preferencedialogfragment.DurationDialogFragmentCompat
+ import com.kunzisoft.keepass.settings.preferencedialogfragment.PrivilegedAppsPreferenceDialogFragmentCompat
 -import com.kunzisoft.keepass.utils.AppUtil.isContributingUser
  import com.kunzisoft.keepass.utils.UriUtil.openUrl
  import com.kunzisoft.keepass.utils.UriUtil.releaseAllUnnecessaryPermissionUris
  
-@@ -369,27 +367,13 @@ class NestedAppSettingsFragment : NestedSettingsFragment() {
+@@ -372,27 +370,13 @@ class NestedAppSettingsFragment : NestedSettingsFragment() {
  
          activity?.let { activity ->
              findPreference<ListPreference>(getString(R.string.setting_style_key))?.setOnPreferenceChangeListener { _, newValue ->
@@ -310,7 +310,7 @@ index a4aac4fc2..f278d0377 100644
              }
  
              findPreference<ListPreference>(getString(R.string.setting_style_brightness_key))?.setOnPreferenceChangeListener { _, _ ->
-@@ -400,23 +384,9 @@ class NestedAppSettingsFragment : NestedSettingsFragment() {
+@@ -403,23 +387,9 @@ class NestedAppSettingsFragment : NestedSettingsFragment() {
              }
  
              findPreference<IconPackListPreference>(getString(R.string.setting_icon_pack_choose_key))?.setOnPreferenceChangeListener { _, newValue ->
@@ -337,7 +337,7 @@ index a4aac4fc2..f278d0377 100644
  
              findPreference<Preference>(getString(R.string.reset_education_screens_key))?.setOnPreferenceClickListener {
 diff --git a/app/src/main/java/com/kunzisoft/keepass/settings/PreferencesUtil.kt b/app/src/main/java/com/kunzisoft/keepass/settings/PreferencesUtil.kt
-index e5e705ac5..7fbb3d0c7 100644
+index 120c0e68e..4adc08acd 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/settings/PreferencesUtil.kt
 +++ b/app/src/main/java/com/kunzisoft/keepass/settings/PreferencesUtil.kt
 @@ -37,7 +37,6 @@ import com.kunzisoft.keepass.education.Education
@@ -368,10 +368,10 @@ index e5e705ac5..7fbb3d0c7 100644
          Stylish.load(context)
      }
 diff --git a/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt b/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt
-index 8bc59d587..0ad8d3aa1 100644
+index 27177f69b..3c4bd5783 100644
 --- a/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt
 +++ b/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt
-@@ -94,14 +94,6 @@ object AppUtil {
+@@ -99,14 +99,6 @@ object AppUtil {
          }
      }
  
@@ -383,9 +383,9 @@ index 8bc59d587..0ad8d3aa1 100644
 -                || isKeeProAppInstalled())
 -    }
 -
-     @RequiresApi(Build.VERSION_CODES.P)
-     fun getInstalledBrowsersWithSignatures(
-         context: Context,
+     val Activity.isExported: Boolean
+         get() = try {
+             val activityInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 -- 
-2.56.0
+2.56.1
 
